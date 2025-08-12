@@ -1,6 +1,5 @@
 <h1 align="center">Roommate Finder ✨</h1>
 
-![Demo App](/client/public/screenshot-for-readme.png)
 
 About This App:
 
