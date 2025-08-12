@@ -9,19 +9,40 @@ const signToken = (id) => {
 };
 
 export const signup = async (req, res) => {
-	const { name, email, password, age, gender, genderPreference } = req.body;
+	const { name, email, password, age, gender, genderPreference, userType, companyName, phoneNumber } = req.body;
 	try {
-		if (!name || !email || !password || !age || !gender || !genderPreference) {
+		// Basic validation
+		if (!name || !email || !password || !age) {
 			return res.status(400).json({
 				success: false,
-				message: "All fields are required",
+				message: "Name, email, password, and age are required",
 			});
+		}
+
+		// Tenant-specific validation
+		if (userType === "tenant" || !userType) {
+			if (!gender || !genderPreference) {
+				return res.status(400).json({
+					success: false,
+					message: "Gender and gender preference are required for tenants",
+				});
+			}
+		}
+
+		// Landlord-specific validation
+		if (userType === "landlord") {
+			if (!phoneNumber) {
+				return res.status(400).json({
+					success: false,
+					message: "Phone number is required for landlords",
+				});
+			}
 		}
 
 		if (age < 18) {
 			return res.status(400).json({
 				success: false,
-				message: "You must at lest 18 years old",
+				message: "You must be at least 18 years old",
 			});
 		}
 
@@ -32,14 +53,30 @@ export const signup = async (req, res) => {
 			});
 		}
 
-		const newUser = await User.create({
+		const userData = {
 			name,
 			email,
 			password,
 			age,
-			gender,
-			genderPreference,
-		});
+			userType: userType || "tenant",
+		};
+
+		// Add tenant-specific fields
+		if (userType === "tenant" || !userType) {
+			userData.gender = gender;
+			userData.genderPreference = genderPreference;
+		}
+
+		// Add landlord specific fields if userType is landlord
+		if (userType === "landlord") {
+			if (companyName) userData.companyName = companyName;
+			userData.phoneNumber = phoneNumber;
+			// Set default values for required fields for landlords
+			userData.gender = "male";
+			userData.genderPreference = "both";
+		}
+
+		const newUser = await User.create(userData);
 
 		const token = signToken(newUser._id);
 

@@ -16,6 +16,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    userType: {
+      type: String,
+      required: true,
+      enum: ["tenant", "landlord"],
+      default: "tenant",
+    },
     age: {
       type: Number,
       required: true,
@@ -48,6 +54,20 @@ const userSchema = new mongoose.Schema(
       {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
+      },
+    ],
+    // Landlord specific fields
+    companyName: { type: String }, // Optional company name for landlords
+    phoneNumber: { type: String }, // Contact number
+    verificationStatus: {
+      type: String,
+      enum: ["pending", "verified", "rejected"],
+      default: "pending",
+    },
+    listings: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Listing",
       },
     ],
   },
