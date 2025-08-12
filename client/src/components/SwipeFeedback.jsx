@@ -8,9 +8,9 @@ const getFeedbackStyle = (swipeFeedback) => {
 };
 
 const getFeedbackText = (swipeFeedback) => {
-	if (swipeFeedback === "liked") return "Liked!";
-	if (swipeFeedback === "passed") return "Passed";
-	if (swipeFeedback === "matched") return "It's a Match!";
+	if (swipeFeedback === "liked") return "Interested!";
+	if (swipeFeedback === "passed") return "Not a Match";
+	if (swipeFeedback === "matched") return "Perfect Roommate Match!";
 	return "";
 };
 

@@ -25,26 +25,31 @@ const femaleNames = [
 const genderPreferences = ["male", "female", "both"];
 
 const bioDescriptors = [
-	"Coffee addict",
-	"Cat lover",
-	"Dog person",
-	"Foodie",
-	"Gym rat",
-	"Bookworm",
-	"Movie buff",
-	"Music lover",
-	"Travel junkie",
-	"Beach bum",
-	"City slicker",
-	"Outdoor enthusiast",
-	"Netflix binger",
-	"Yoga enthusiast",
-	"Craft beer connoisseur",
-	"Sushi fanatic",
-	"Adventure seeker",
+	"Clean and organized",
+	"Quiet student",
+	"Working professional",
+	"Early riser",
 	"Night owl",
-	"Early bird",
-	"Aspiring chef",
+	"Pet-friendly",
+	"Non-smoker",
+	"Social and friendly",
+	"Loves cooking",
+	"Gym enthusiast",
+	"Netflix lover",
+	"Bookworm",
+	"Music lover",
+	"Travel enthusiast",
+	"Outdoor person",
+	"Introvert",
+	"Extrovert",
+	"Coffee addict",
+	"Tea lover",
+	"Vegetarian",
+	"Loves plants",
+	"Tech professional",
+	"Graduate student",
+	"Artist",
+	"Freelancer",
 ];
 
 const generateBio = () => {
@@ -81,7 +86,7 @@ const seedUsers = async () => {
 
 		await User.insertMany(allUsers);
 
-		console.log("Database seeded successfully with users having concise bios");
+		console.log("Database seeded successfully with roommate finder users");
 	} catch (error) {
 		console.error("Error seeding database:", error);
 	} finally {

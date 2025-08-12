@@ -107,7 +107,7 @@ const ProfilePage = () => {
 
 							{/* GENDER PREFERENCE */}
 							<div>
-								<span className='block text-sm font-medium text-gray-700 mb-2'>Gender Preference</span>
+								<span className='block text-sm font-medium text-gray-700 mb-2'>Preferred Roommate Gender</span>
 								<div className='flex space-x-4'>
 									{["Male", "Female", "Both"].map((option) => (
 										<label key={option} className='inline-flex items-center'>
